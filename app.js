@@ -833,3 +833,35 @@ setTrack({
   lyrics: DEMO_LYRICS,
   duration: 26,
 });
+
+// ---------- Rotating Background Slideshow ----------
+const bgSlides = Array.from(document.querySelectorAll(".bg-slide"));
+let bgIndex = 0;
+let bgTimer = null;
+
+function showNextBackground() {
+  if (bgSlides.length < 2) return;
+  bgSlides[bgIndex].classList.remove("active");
+  bgIndex = (bgIndex + 1) % bgSlides.length;
+  const nextSlide = bgSlides[bgIndex];
+  // Restart Ken Burns animation cleanly
+  nextSlide.classList.remove("active");
+  void nextSlide.offsetWidth;
+  nextSlide.classList.add("active");
+}
+
+function startBgRotation(intervalMs) {
+  clearInterval(bgTimer);
+  bgTimer = null;
+  if (intervalMs > 0 && bgSlides.length > 1) {
+    bgTimer = setInterval(showNextBackground, intervalMs);
+  }
+}
+
+const bgIntervalSelect = document.getElementById("bgIntervalSelect");
+if (bgIntervalSelect) {
+  bgIntervalSelect.addEventListener("change", (e) => {
+    startBgRotation(parseInt(e.target.value, 10));
+  });
+  startBgRotation(parseInt(bgIntervalSelect.value, 10) || 10000);
+}
