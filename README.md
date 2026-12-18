@@ -1,18 +1,17 @@
-# Animated Lyrics Studio — Cinematic Edition
+# Animated Lyrics Studio — Kinetic Edition v3
 
-A zero-build, static web app for **cinematic moving music lyrics** with mood-matched romantic visuals — ready for **GitHub** and **Vercel**.
+A zero-build, static web app for **kinetic, moving music lyrics** with **14 unique emotional visuals** — ready for **GitHub** and **Vercel**.
 
-## What's New in Cinematic Edition
-- **Cinematic Moving View:** Word-by-word animated reveal in `Playfair Display` italic with gentle floating motion, plus a toggle to switch back to **Classic Scroll**.
-- **Per-Line Emotional Visuals:** Automatically matches each lyric line to a custom SVG illustration and mood caption:
-  - 💔 **Heartbreak** (broken heart + falling hearts)
-  - 💖 **Devotion** (glowing heart + rising hearts)
-  - ⏳ **Fading Memory** (hourglass + drifting golden sparks)
-  - 🌙 **Midnight Sky** (crescent moon + twinkling stars)
-  - 🌧️ **Quiet Rain** (rain cloud + falling rain streaks)
-  - 🥀 **Letting Go** (fading rose + drifting petals)
-- **Live Particle Canvas:** Background particles dynamically morph between hearts, rain, rose petals, and stars to match the current lyric.
+## What's New in v3
+- **14 Distinct Emotional Visuals (Never Repeats Back-to-Back):** Every single sentence automatically switches to a different SVG visual:
+  - 💔 Heartbreak, 💖 Devotion, 🥀 Letting Go, ⏳ Fading Memory, 🌙 Midnight Sky, 🌧️ Quiet Rain, 🪶 Weightless, ✈️ Unsent Letter, 📸 Torn Photograph, 🕯️ Fading Flame, 🦋 Moving On, 🌠 Wishing Star, 🌅 Open Road, 🌊 Tides of Time.
+- **Kinetic Position & Angle Choreography:** Each lyric line moves smoothly across the stage—top-left (tilted), center, bottom-right (tilted), top-right, middle-left, tilted center, bottom-left, and middle-right.
+- **Multi-Font Special Words:** Highlights emotional words automatically using expressive fonts:
+  - *Caveat* cursive script for romantic words (`love`, `heart`, `girl`, `kiss`, `hold`)
+  - *Cinzel* cinematic serif for poetic words (`life`, `promise`, `world`, `forever`, `memory`)
+  - *Syne* bold gradient for dramatic emphasis (`another`, `never`, `someday`, `away`)
+  - Wavy underlined *Playfair Display* italic for heartbreak words (`lost`, `gone`, `broken`, `tears`, `goodbye`)
 
 ## Deploy to GitHub & Vercel
-1. Replace the files in your GitHub repository with the unzipped files from `animated-lyrics-studio-v2.zip`.
+1. Unzip `animated-lyrics-studio-v3.zip` and replace the 5 files in your GitHub repository.
 2. Push to GitHub — Vercel will automatically redeploy.

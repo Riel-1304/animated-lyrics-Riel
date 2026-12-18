@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Animated Lyrics Studio — Cinematic Edition</title>
+  <title>Animated Lyrics Studio — Kinetic Edition</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body data-theme="midnight" data-mood="letting-go">
@@ -25,7 +25,7 @@
         <div class="brand-mark">♥</div>
         <div>
           <h1>Lyrics Studio</h1>
-          <p class="subtitle">Cinematic Moving Edition</p>
+          <p class="subtitle">Kinetic Moving Edition v3</p>
         </div>
       </div>
 
@@ -125,7 +125,7 @@
         <div class="settings-row">
           <span>Stage Mode</span>
           <select id="stageModeSelect">
-            <option value="cinematic">Cinematic Moving</option>
+            <option value="kinetic">Kinetic Moving</option>
             <option value="scroll">Classic Scroll</option>
           </select>
         </div>
@@ -140,7 +140,7 @@
         </div>
         <div class="settings-row">
           <span>Font Size</span>
-          <input type="range" id="fontSizeRange" min="1.6" max="3.4" step="0.1" value="2.5" />
+          <input type="range" id="fontSizeRange" min="1.5" max="3.4" step="0.1" value="2.4" />
         </div>
         <div class="settings-row">
           <span>Offset (s)</span>
@@ -165,15 +165,17 @@
         </div>
       </header>
 
-      <!-- CINEMATIC MOVING VIEW -->
-      <div class="cinematic-stage" id="cinematicStage">
-        <div class="visual-emblem" id="visualEmblem" aria-hidden="true"></div>
-        <div class="cinematic-lines">
-          <div class="cine-prev" id="cinePrev"></div>
-          <div class="cine-current" id="cineCurrent"></div>
-          <div class="cine-next" id="cineNext"></div>
+      <!-- KINETIC MOVING VIEW -->
+      <div class="kinetic-stage pos-center" id="kineticStage">
+        <div class="kinetic-group" id="kineticGroup">
+          <div class="visual-emblem" id="visualEmblem" aria-hidden="true"></div>
+          <div class="cinematic-lines">
+            <div class="cine-prev" id="cinePrev"></div>
+            <div class="cine-current" id="cineCurrent"></div>
+            <div class="cine-next" id="cineNext"></div>
+          </div>
+          <div class="mood-caption" id="moodCaption"></div>
         </div>
-        <div class="mood-caption" id="moodCaption"></div>
       </div>
 
       <!-- CLASSIC SCROLL VIEW -->
