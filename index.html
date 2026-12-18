@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animated Lyrics Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="midnight">
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Left Sidebar / Control Panel -->
+    <aside class="panel sidebar">
+      <div class="brand">
+        <div class="brand-mark">♪</div>
+        <div>
+          <h1>Lyrics Studio</h1>
+          <p class="subtitle">GitHub &amp; Vercel Ready</p>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="search" role="tab">Search Song</button>
+        <button class="tab" data-tab="upload" role="tab">Upload</button>
+        <button class="tab" data-tab="sync" role="tab">Sync Tool</button>
+      </nav>
+
+      <!-- SEARCH TAB -->
+      <section class="tab-panel active" id="tab-search">
+        <div class="preset-card">
+          <div>
+            <span class="badge">Featured</span>
+            <h3>The One That Got Away</h3>
+            <p>Katy Perry &middot; originally titled "In Another Life"</p>
+          </div>
+          <button id="presetBtn" class="btn primary small">Load Lyrics</button>
+        </div>
+
+        <form id="searchForm" class="search-form">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search song or artist..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn primary">Search</button>
+        </form>
+        <p class="hint">
+          Powered by <a href="https://lrclib.net" target="_blank" rel="noopener">LRCLIB</a>. Click a result to load time-synced lyrics.
+        </p>
+
+        <div id="searchStatus" class="status-text"></div>
+        <div id="searchResults" class="results-list"></div>
+      </section>
+
+      <!-- UPLOAD TAB -->
+      <section class="tab-panel" id="tab-upload">
+        <div class="field">
+          <label for="audioUpload">Audio File (MP3, WAV, OGG, M4A)</label>
+          <input type="file" id="audioUpload" accept="audio/*" />
+        </div>
+
+        <div class="field">
+          <label for="lrcUpload">Lyrics File (.lrc or .txt)</label>
+          <input type="file" id="lrcUpload" accept=".lrc,.txt,text/plain" />
+        </div>
+
+        <div class="field">
+          <label for="customTitle">Track Title</label>
+          <input type="text" id="customTitle" placeholder="e.g. The One That Got Away" />
+        </div>
+
+        <div class="field">
+          <label for="customArtist">Artist</label>
+          <input type="text" id="customArtist" placeholder="e.g. Katy Perry" />
+        </div>
+
+        <div class="field">
+          <label for="pasteLyrics">Or Paste Lyrics (.lrc or plain text)</label>
+          <textarea
+            id="pasteLyrics"
+            rows="6"
+            placeholder="[00:00.00] First line here&#10;[00:04.50] Second line here"
+          ></textarea>
+        </div>
+
+        <button id="applyUploadBtn" class="btn primary full">Load into Stage</button>
+      </section>
+
+      <!-- SYNC TOOL TAB -->
+      <section class="tab-panel" id="tab-sync">
+        <p class="hint">
+          Upload an audio file in the <strong>Upload</strong> tab, paste plain lyrics below, press <strong>Play</strong>, then tap <strong>Stamp Line</strong> (or press <kbd>Space</kbd>) on each line.
+        </p>
+        <div class="field">
+          <label for="syncInput">Plain Lyrics (one line per row)</label>
+          <textarea
+            id="syncInput"
+            rows="6"
+            placeholder="Line one of your song&#10;Line two of your song&#10;Line three of your song"
+          ></textarea>
+        </div>
+        <div class="btn-row">
+          <button id="startSyncBtn" class="btn primary">Start Sync</button>
+          <button id="stampBtn" class="btn secondary" disabled>Stamp Line</button>
+        </div>
+        <div class="btn-row">
+          <button id="exportLrcBtn" class="btn ghost full" disabled>Download .lrc File</button>
+        </div>
+        <div id="syncStatus" class="status-text"></div>
+      </section>
+
+      <!-- Appearance Controls -->
+      <div class="settings">
+        <div class="settings-row">
+          <span>Theme</span>
+          <select id="themeSelect">
+            <option value="midnight">Midnight</option>
+            <option value="sunset">Neon Sunset</option>
+            <option value="violet">Violet Haze</option>
+            <option value="light">Minimal Light</option>
+          </select>
+        </div>
+        <div class="settings-row">
+          <span>Font Size</span>
+          <input type="range" id="fontSizeRange" min="1.3" max="3" step="0.1" value="2.1" />
+        </div>
+        <div class="settings-row">
+          <span>Offset (s)</span>
+          <input type="number" id="offsetInput" step="0.2" value="0" />
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Stage -->
+    <main class="panel stage">
+      <header class="stage-header">
+        <div class="track-meta">
+          <div class="album-art" id="albumArt">♪</div>
+          <div>
+            <h2 id="trackTitle">The One That Got Away</h2>
+            <p id="trackArtist">Katy Perry &middot; Demo Preview (search or upload audio to sync)</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="fullscreenBtn" class="btn ghost small" title="Toggle Fullscreen">Fullscreen</button>
+        </div>
+      </header>
+
+      <div class="lyrics-viewport" id="lyricsViewport">
+        <div class="lyrics-track" id="lyricsTrack"></div>
+      </div>
+
+      <footer class="player-bar">
+        <div class="progress-wrap">
+          <span id="currentTime">0:00</span>
+          <input type="range" id="seekBar" min="0" max="100" step="0.1" value="0" />
+          <span id="totalTime">0:00</span>
+        </div>
+        <div class="controls">
+          <button id="prevBtn" class="icon-btn" title="Previous line">⏮</button>
+          <button id="playPauseBtn" class="play-btn" title="Play / Pause">▶</button>
+          <button id="nextBtn" class="icon-btn" title="Next line">⏭</button>
+          <button id="restartBtn" class="icon-btn" title="Restart">↺</button>
+          <span class="source-pill" id="audioModePill">Timer Mode</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <audio id="audioPlayer"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
