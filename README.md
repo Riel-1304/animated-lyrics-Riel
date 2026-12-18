@@ -1,4 +1,4 @@
-# Animated Lyrics Studio — Kinetic Edition v4
+# Animated Lyrics Studio — Kinetic Edition v5
 
 A zero-build, static web app for **kinetic, moving music lyrics** with **14 unique emotional visuals** — ready for **GitHub** and **Vercel**.
 
@@ -16,6 +16,9 @@ A zero-build, static web app for **kinetic, moving music lyrics** with **14 uniq
 1. Unzip `animated-lyrics-studio-v3.zip` and replace the 5 files in your GitHub repository.
 2. Push to GitHub — Vercel will automatically redeploy.
 
-## What's New in v4
+## What's New in v5
 - **Rotating Night City Backgrounds:** Your 3 uploaded photos are bundled in `backgrounds/` (`bg-1.jpg`, `bg-2.jpg`, `bg-3.jpg`) and automatically crossfade every **10 seconds** with a subtle Ken Burns zoom.
 - **Adjustable Interval:** Use the **BG Switch** dropdown in the sidebar to change the speed (`Every 6s`, `Every 10s`, `Every 15s`, or `Off`).
+
+## What's Fixed in v5
+- **Crystal-Clear Visible Backgrounds:** Removed the heavy 22px frosted blur and dark overlay from the main lyric stage, and raised active slide opacity to `1.0` so your 3 night city photos show sharply behind the lyrics.
