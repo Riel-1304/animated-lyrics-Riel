@@ -834,34 +834,168 @@ setTrack({
   duration: 26,
 });
 
-// ---------- Rotating Background Slideshow ----------
-const bgSlides = Array.from(document.querySelectorAll(".bg-slide"));
-let bgIndex = 0;
-let bgTimer = null;
 
-function showNextBackground() {
-  if (bgSlides.length < 2) return;
-  bgSlides[bgIndex].classList.remove("active");
-  bgIndex = (bgIndex + 1) % bgSlides.length;
-  const nextSlide = bgSlides[bgIndex];
-  // Restart Ken Burns animation cleanly
-  nextSlide.classList.remove("active");
-  void nextSlide.offsetWidth;
-  nextSlide.classList.add("active");
+// ---------- Background Manager (Upload, Choose, Changing / Static) ----------
+const bgSlideshowEl = document.querySelector(".bg-slideshow");
+const bgOverlayEl = bgSlideshowEl ? bgSlideshowEl.querySelector(".bg-overlay") : null;
+const bgModeSelect = document.getElementById("bgModeSelect");
+const bgIntervalRow = document.getElementById("bgIntervalRow");
+const bgIntervalSelect = document.getElementById("bgIntervalSelect");
+const bgUploadInput = document.getElementById("bgUpload");
+const bgThumbsEl = document.getElementById("bgThumbs");
+
+const bgState = {
+  items: [
+    { id: "preset-1", src: "backgrounds/bg-1.jpg", label: "Bench & Camcorder", removable: false },
+    { id: "preset-2", src: "backgrounds/bg-2.jpg", label: "City Lights Couple", removable: false },
+    { id: "preset-3", src: "backgrounds/bg-3.jpg", label: "Golden Field", removable: false },
+  ],
+  activeIndex: 0,
+  mode: "changing", // "changing" | "static"
+  intervalMs: 10000,
+  timer: null,
+};
+
+function renderBgSlides() {
+  if (!bgSlideshowEl) return;
+  bgSlideshowEl.querySelectorAll(".bg-slide").forEach((el) => el.remove());
+
+  bgState.items.forEach((item, idx) => {
+    const slide = document.createElement("div");
+    slide.className = idx === bgState.activeIndex ? "bg-slide active" : "bg-slide";
+    slide.style.backgroundImage = `url('${item.src}')`;
+    bgSlideshowEl.insertBefore(slide, bgOverlayEl);
+  });
 }
 
-function startBgRotation(intervalMs) {
-  clearInterval(bgTimer);
-  bgTimer = null;
-  if (intervalMs > 0 && bgSlides.length > 1) {
-    bgTimer = setInterval(showNextBackground, intervalMs);
+function renderBgThumbs() {
+  if (!bgThumbsEl) return;
+  bgThumbsEl.innerHTML = "";
+
+  bgState.items.forEach((item, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = idx === bgState.activeIndex ? "bg-thumb active" : "bg-thumb";
+    btn.title = item.label || `Background ${idx + 1}`;
+    btn.style.backgroundImage = `url('${item.src}')`;
+    btn.addEventListener("click", () => {
+      setActiveBg(idx);
+    });
+
+    if (item.removable) {
+      const rm = document.createElement("span");
+      rm.className = "bg-thumb-remove";
+      rm.textContent = "×";
+      rm.title = "Remove background";
+      rm.addEventListener("click", (e) => {
+        e.stopPropagation();
+        removeBgItem(idx);
+      });
+      btn.appendChild(rm);
+    }
+
+    bgThumbsEl.appendChild(btn);
+  });
+}
+
+function setActiveBg(idx) {
+  if (bgState.items.length === 0) return;
+  bgState.activeIndex = ((idx % bgState.items.length) + bgState.items.length) % bgState.items.length;
+
+  const slides = bgSlideshowEl ? bgSlideshowEl.querySelectorAll(".bg-slide") : [];
+  slides.forEach((slide, i) => {
+    if (i === bgState.activeIndex) {
+      slide.classList.remove("active");
+      void slide.offsetWidth;
+      slide.classList.add("active");
+    } else {
+      slide.classList.remove("active");
+    }
+  });
+
+  if (bgThumbsEl) {
+    bgThumbsEl.querySelectorAll(".bg-thumb").forEach((thumb, i) => {
+      thumb.classList.toggle("active", i === bgState.activeIndex);
+    });
+  }
+
+  // Restart slideshow timer from the newly chosen image so it doesn't immediately jump away
+  if (bgState.mode === "changing") restartBgTimer();
+}
+
+function removeBgItem(idx) {
+  const item = bgState.items[idx];
+  if (!item || !item.removable) return;
+  if (item.src.startsWith("blob:")) URL.revokeObjectURL(item.src);
+  bgState.items.splice(idx, 1);
+
+  if (bgState.activeIndex >= bgState.items.length) {
+    bgState.activeIndex = Math.max(0, bgState.items.length - 1);
+  }
+  renderBgSlides();
+  renderBgThumbs();
+  restartBgTimer();
+}
+
+function restartBgTimer() {
+  clearInterval(bgState.timer);
+  bgState.timer = null;
+
+  if (bgState.mode === "changing" && bgState.intervalMs > 0 && bgState.items.length > 1) {
+    bgState.timer = setInterval(() => {
+      setActiveBg(bgState.activeIndex + 1);
+    }, bgState.intervalMs);
   }
 }
 
-const bgIntervalSelect = document.getElementById("bgIntervalSelect");
+function updateBgModeUI() {
+  if (bgIntervalRow) {
+    bgIntervalRow.style.display = bgState.mode === "changing" ? "flex" : "none";
+  }
+}
+
+if (bgModeSelect) {
+  bgModeSelect.addEventListener("change", (e) => {
+    bgState.mode = e.target.value;
+    updateBgModeUI();
+    restartBgTimer();
+  });
+}
+
 if (bgIntervalSelect) {
   bgIntervalSelect.addEventListener("change", (e) => {
-    startBgRotation(parseInt(e.target.value, 10));
+    bgState.intervalMs = parseInt(e.target.value, 10) || 10000;
+    restartBgTimer();
   });
-  startBgRotation(parseInt(bgIntervalSelect.value, 10) || 10000);
 }
+
+if (bgUploadInput) {
+  bgUploadInput.addEventListener("change", (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+
+    let lastAddedIdx = bgState.activeIndex;
+    files.forEach((file) => {
+      if (!file.type.startsWith("image/")) return;
+      const url = URL.createObjectURL(file);
+      bgState.items.push({
+        id: `user-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        src: url,
+        label: file.name,
+        removable: true,
+      });
+      lastAddedIdx = bgState.items.length - 1;
+    });
+
+    bgUploadInput.value = "";
+    renderBgSlides();
+    renderBgThumbs();
+    setActiveBg(lastAddedIdx);
+  });
+}
+
+// Initialize Background Manager
+renderBgSlides();
+renderBgThumbs();
+updateBgModeUI();
+restartBgTimer();
